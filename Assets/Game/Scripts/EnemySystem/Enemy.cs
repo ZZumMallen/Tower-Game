@@ -16,6 +16,8 @@ namespace Tower.Game.Scripts.EnemySystem
         [SerializeField] private EnemyData data;
         [SerializeField] private Transform agentTarget;
 
+        private float _maxHealth; 
+        private float _currentHealth;
         private NavMeshAgent _agent;
         private Health _health;
 
@@ -43,6 +45,7 @@ namespace Tower.Game.Scripts.EnemySystem
 
 		private void Start() {
 			_agent.SetDestination(agentTarget.position);
+			_agent.speed = data.agentSpeed;
 		}
 
 		private void OnDied() {
