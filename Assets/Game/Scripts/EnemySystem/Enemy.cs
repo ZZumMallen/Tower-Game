@@ -12,7 +12,7 @@ namespace Tower.Game.Scripts.EnemySystem
         
         private NavMeshAgent _agent;
 
-        private float _maxHealth;
+        private float _maxHealth; 
         private float _currentHealth;
 
 		private void Awake() {
