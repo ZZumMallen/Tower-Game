@@ -26,6 +26,7 @@ namespace Tower.Game.Scripts.EnemySystem
 		private void Start() {
 			_currentHealth = _maxHealth;
 			_agent.SetDestination(agentTarget.position);
+			_agent.speed = data.agentSpeed;
 		}
 
 		public void TakeDamage(float amount) {
