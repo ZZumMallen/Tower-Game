@@ -1,0 +1,6 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False" authoring-id="757095450">
+    <Style src="project://database/Assets/Settings/UI%20Toolkit/USS/HealthBar.uss?fileID=7433441132597879392&amp;guid=ae9eae46ef135ee4891af80fe74145a2&amp;type=3#HealthBar"/>
+    <ui:VisualElement name="HealthBarContainer" style="flex-grow: 1; position: absolute; width: 156px; height: auto; align-items: center; justify-content: space-around; align-self: center;">
+        <ui:ProgressBar value="22" title="Health" name="HealthBar" data-source="" data-source-type="" style="width: 200px; height: auto;"/>
+    </ui:VisualElement>
+</ui:UXML>
