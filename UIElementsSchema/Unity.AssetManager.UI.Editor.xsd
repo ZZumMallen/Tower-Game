@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="Unity.AssetManager.UI.Editor" elementFormDefault="qualified" targetNamespace="Unity.AssetManager.UI.Editor" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="UnityEngine.UIElements.xsd" namespace="UnityEngine.UIElements" />
+  <xs:complexType name="HorizontalSeparatorType">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="UnityEngine.UIElements" base="q1:VisualElementType">
+        <xs:choice />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="HorizontalSeparator" xmlns:q2="UnityEngine.UIElements" substitutionGroup="q2:VisualElement" type="tns:HorizontalSeparatorType" />
+  <xs:complexType name="DraggableImageType">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q3="UnityEngine.UIElements" base="q3:ImageType">
+        <xs:choice />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DraggableImage" xmlns:q4="UnityEngine.UIElements" substitutionGroup="q4:Image" type="tns:DraggableImageType" />
+  <xs:complexType name="GridViewType">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q5="UnityEngine.UIElements" base="q5:BindableElementType">
+        <xs:choice />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GridView" xmlns:q6="UnityEngine.UIElements" substitutionGroup="q6:BindableElement" type="tns:GridViewType" />
+  <xs:complexType name="SearchFilterChipType">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q7="UnityEngine.UIElements" base="q7:VisualElementType">
+        <xs:choice />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SearchFilterChip" xmlns:q8="UnityEngine.UIElements" substitutionGroup="q8:VisualElement" type="tns:SearchFilterChipType" />
+</xs:schema>
