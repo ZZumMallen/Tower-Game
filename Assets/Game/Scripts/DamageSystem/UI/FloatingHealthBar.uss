@@ -1,0 +1,39 @@
+/* Floating health bar styles. Open FloatingHealthBar.uxml in UI Builder to tweak these visually. */
+
+.health-bar-container {
+    flex-grow: 1;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.health-bar {
+    margin: 0;
+    height: 100%;
+}
+
+/* Track (the empty part of the bar) */
+.health-bar .unity-progress-bar__background {
+    background-color: rgb(40, 40, 40);
+    border-width: 2px;
+    border-color: rgb(10, 10, 10);
+    border-radius: 4px;
+}
+
+/* Fill (remaining health) */
+.health-bar .unity-progress-bar__progress {
+    background-color: rgb(76, 200, 76);
+    border-radius: 2px;
+}
+
+/* Added by FloatingHealthBarPresenter when health is at or below 30% */
+.health-bar.health-bar--low .unity-progress-bar__progress {
+    background-color: rgb(220, 60, 50);
+}
+
+.health-bar .unity-progress-bar__title {
+    color: rgb(255, 255, 255);
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(0, 0, 0);
+}
