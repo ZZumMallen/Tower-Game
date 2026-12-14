@@ -12,7 +12,7 @@ namespace Tower.Game.Scripts.EnemySystem
         
         private NavMeshAgent _agent;
 
-        private float _maxHealth;
+        private float _maxHealth; 
         private float _currentHealth;
 
 		private void Awake() {
@@ -26,6 +26,7 @@ namespace Tower.Game.Scripts.EnemySystem
 		private void Start() {
 			_currentHealth = _maxHealth;
 			_agent.SetDestination(agentTarget.position);
+			_agent.speed = data.agentSpeed;
 		}
 
 		public void TakeDamage(float amount) {
