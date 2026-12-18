@@ -1,76 +1,83 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
-using ZTools;
 
 namespace Tower.Game.Scripts.TowerSystem
 {
 	public class Turret : MonoBehaviour {
-
-		[ReadOnly] public Transform target;
-
-		[Header("Firing System")] 
-		[SerializeField] private GameObject bulletPrefab;
-		[SerializeField] private float range = 15f;
-		[SerializeField] private float fireRate = 1f;
-		private float _fireCountdown = 0f;
-		
-		[Header("Target System")]
-		[SerializeField] private float delayTime = 0.0f;
-		[SerializeField] private float repeatRate = 0.5f;
+        
 		private string _enemyTag = "Enemy";
-		
-		[Header("Control")]
-		[SerializeField] private Transform partToRotate;
-		[SerializeField] private float rotationSpeed = 1f;
-		[SerializeField] private Transform firePoint;
+		private Transform _target;
 
-		private void Start() {
-			InvokeRepeating(nameof(UpdateTarget), delayTime, repeatRate);
+        [Header("Components to Assign")]
+        [SerializeField] private Transform partToRotate;
+        [SerializeField] private Transform partToTilt;
+        [SerializeField] private Transform firePoint;
+
+        #region data
+        [SerializeField] private TurretData data;
+		private GameObject _projectilePrefab;
+		private float _range;
+		private float _fireRate;
+        private float _delayTime;
+        private float _repeatRate;
+		#endregion
+
+		private float _fireCountdown;
+
+		private void Awake()
+        {
+			_projectilePrefab = data.projectilePrefab;
+			_range = data.range;
+			_fireRate = data.fireRate;
+			_delayTime = data.delayTime;
+			_repeatRate = data.repeatRate;
+			
+        }
+
+        private void Start() {
+			InvokeRepeating(nameof(UpdateTarget), _delayTime, _repeatRate);
 		}
 
 		private void Update() {
-			if (!target) return;
+			if (!_target) return;
+			Rotate();
+			Tilt();
 			
-			RotateOriginal();
-			//RotateNew();
-
 			if (_fireCountdown <= 0f) {
 				Shoot();
-				_fireCountdown = 1f / fireRate;
+				_fireCountdown = 1f / _fireRate;
 			}
 			_fireCountdown -= Time.deltaTime;
 		}
 
-		private void RotateOriginal() {
-			var dir = target.position - transform.position;
+		private void Rotate() {
+			var dir = _target.position - transform.position;
 			var lookRotation = Quaternion.LookRotation(dir);
 			var rotation = lookRotation.eulerAngles;
 			partToRotate.rotation = Quaternion.Euler(0f, rotation.y, 0f);
+
 		}
 
-		private void RotateNew() {
-			var targetDirection = target.transform.position - gameObject.transform.position;
-			var delta = rotationSpeed * Time.deltaTime;
-			var newDirection = Vector3.RotateTowards(partToRotate.transform.forward, targetDirection, delta, 0.0f);
-			
-			partToRotate.rotation = Quaternion.LookRotation(newDirection);
-		}
+		private void Tilt()
+		{
+            var dir = _target.position - transform.position;
+            var lookRotation = Quaternion.LookRotation(dir);
+            var rotation = lookRotation.eulerAngles;
+            partToTilt.rotation = Quaternion.Euler(rotation.x, rotation.y, 0f);
+        }
 
-		// ReSharper disable Unity.PerformanceAnalysis
 		private void Shoot() {
-			var bulletGo =  Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+			var bulletGo =  Instantiate(_projectilePrefab, firePoint.position, firePoint.rotation);
 			var currentBullet = bulletGo.GetComponent<Projectile>();
 
 			if (currentBullet != null) {
-				//currentBullet.SetTarget(target);
-
-				currentBullet.Target = target;
+				currentBullet.Target = _target;
 			}
 		}
 
 		private void UpdateTarget() {
-
 			var enemies = GameObject.FindGameObjectsWithTag(_enemyTag);
+			
 			var shortestDistance = float.MaxValue;
 			GameObject nearestEnemy = null;
 			
@@ -83,11 +90,11 @@ namespace Tower.Game.Scripts.TowerSystem
 				}
 			}
 
-			if (nearestEnemy != null && shortestDistance <= range) {
-				target = nearestEnemy.transform;
+			if (nearestEnemy != null && shortestDistance <= _range) {
+                _target = nearestEnemy.transform;
 			}
 			else {
-				target = null;
+                _target = null;
 			}
 		}
 

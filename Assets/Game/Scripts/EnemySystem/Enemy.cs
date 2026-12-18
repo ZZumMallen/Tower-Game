@@ -1,20 +1,19 @@
+using System;
 using Tower.Game.Scripts.DamageSystem;
 using UnityEngine;
 using UnityEngine.AI;
 
 namespace Tower.Game.Scripts.EnemySystem
 {
-	/// <summary>
-	/// Enemy behaviour: movement and what happens when it dies.
-	/// Health tracking lives in the <see cref="Health"/> component (Single Responsibility);
-	/// Enemy just feeds it the configured max health from <see cref="EnemyData"/>.
-	/// </summary>
 	[RequireComponent(typeof(NavMeshAgent))]
 	[RequireComponent(typeof(Health))]
     public class Enemy : MonoBehaviour {
 
         [SerializeField] private EnemyData data;
         [SerializeField] private Transform agentTarget;
+
+        public static event Action<GameObject> OnEnemyActive;
+        public static event Action<GameObject> OnEnemyInactive;
 
         private float _maxHealth; 
         private float _currentHealth;
@@ -25,8 +24,6 @@ namespace Tower.Game.Scripts.EnemySystem
 			_agent = GetComponent<NavMeshAgent>();
 			_health = GetComponent<Health>();
 
-			// Configure health from the data asset. Done in Awake so the value is
-			// ready before any health bar reads it in OnEnable/Start.
 			if (data) {
 				_health.Initialize(data.maxHealth);
 			}
@@ -37,13 +34,16 @@ namespace Tower.Game.Scripts.EnemySystem
 
 		private void OnEnable() {
 			_health.Died += OnDied;
+			OnEnemyActive?.Invoke(gameObject);
 		}
 
 		private void OnDisable() {
 			_health.Died -= OnDied;
+			OnEnemyInactive?.Invoke(gameObject);
 		}
 
 		private void Start() {
+			OnEnemyActive?.Invoke(gameObject);
 			_agent.SetDestination(agentTarget.position);
 			_agent.speed = data.agentSpeed;
 		}

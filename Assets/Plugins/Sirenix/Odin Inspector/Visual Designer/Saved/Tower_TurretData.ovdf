@@ -1,0 +1,9 @@
+OVDF v1.1
+Tower.TurretData, Assembly-CSharp
+MetaGuid:26cd4c2f454345a41b780017daa2cc37
+
+# projectilePrefab
++ [Sirenix.OdinInspector.PreviewFieldAttribute]
+	alignment = Left
+	alignmentHasValue = True
+	Height = 50
